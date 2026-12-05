@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/codeeditorpane.tsx","./src/components/lobbymodal.tsx","./src/components/syncinspector.tsx","./src/components/whiteboardcanvas.tsx","./src/sync/otclient.ts","./src/utils/pdfhelper.ts"],"version":"5.9.3"}

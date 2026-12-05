@@ -1,0 +1,46 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend-1:
+    build:
+      context: ./backend
+    environment:
+      COLLABBOARD_INSTANCE_ID: node-1
+      COLLABBOARD_REDIS_URL: redis://redis:6379/0
+      COLLABBOARD_PUBSUB_MODE: redis
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  backend-2:
+    build:
+      context: ./backend
+    environment:
+      COLLABBOARD_INSTANCE_ID: node-2
+      COLLABBOARD_REDIS_URL: redis://redis:6379/0
+      COLLABBOARD_PUBSUB_MODE: redis
+    ports:
+      - "8001:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_TARGET: http://backend-1:8000
+    depends_on:
+      - backend-1
